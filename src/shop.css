@@ -1,0 +1,652 @@
+/* ==========================================================
+   DummyShop – globales Stylesheet (eine Datei für alles)
+   ========================================================== */
+
+/* S1: Farben, Schrift und Abstände als Variablen */
+:root {
+  /* Eine Hauptfarbe (Tinte) für Text und Buttons, Rot nur für Rabatte und die Zahl im Warenkorb */
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-tile: #f3f2ef;
+  --color-text: #17161a;
+  --color-muted: #5f5c66;
+  --color-primary: #17161a;
+  --color-primary-dark: #3a3840;
+  --color-accent: #c4291c;
+  --color-warning: #8a4b00;
+  --color-warning-bg: #fff3dc;
+  --color-error: #b3261e;
+  --color-error-bg: #fde8e6;
+  --color-border: #e5e3df;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Archivo', system-ui, sans-serif;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+
+  --radius: 10px;
+  --radius-small: 8px;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* ---------- Buttons allgemein (S8, S11) ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius-small);
+  padding: var(--space-s) var(--space-m);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+button:disabled {
+  background: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Header (S7) ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  border-radius: 4px;
+}
+
+.cart-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 1.1rem;
+}
+
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- Hauptbereich ---------- */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-l);
+}
+
+/* ---------- Werkzeugleiste (S13–S15) ---------- */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.search,
+.sort {
+  font: inherit;
+  padding: var(--space-s) var(--space-m);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  min-height: 44px;
+}
+
+.search {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.sort {
+  flex: 0 1 auto;
+}
+
+.search:focus,
+.sort:focus {
+  border-color: var(--color-primary);
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.category-button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+.category-button:hover:not(:disabled) {
+  background: var(--color-tile);
+}
+
+.category-button.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.product-count {
+  margin: 0 0 var(--space-m);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Lade- und Fehleranzeige ---------- */
+.loading,
+.empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+
+.loading::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto var(--space-m);
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  padding: var(--space-m) var(--space-l);
+  border-left: 6px solid var(--color-error);
+  border-radius: var(--radius-small);
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* ---------- Produktraster (S2) ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-xl) var(--space-l);
+}
+
+/* ---------- Produktkarte (S3–S6, S9–S12) ---------- */
+/* Keine Box mit Schatten: Bild auf grauer Fläche, Text darunter, wie in einem Katalog */
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.product-card p,
+.product-card h2 {
+  margin: 0;
+}
+
+.product-card-image {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: var(--space-s);
+  border-radius: var(--radius);
+  background: var(--color-tile);
+}
+
+.product-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 8%;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.04);
+}
+
+.discount-badge {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.product-card-meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.product-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.product-card-rating {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.product-card-rating span {
+  color: #8a5a00;
+}
+
+.product-card-buy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: auto;
+  padding-top: var(--space-s);
+}
+
+.product-card-price {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.low-stock {
+  color: var(--color-warning);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sold-out-label {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.add-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.product-card.sold-out img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.product-card.sold-out .product-card-price {
+  color: var(--color-muted);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-l);
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--color-text);
+}
+
+/* ---------- Warenkorb (S16–S20) ---------- */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(29 27 34 / 0.55);
+}
+
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  width: min(420px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-l);
+  background: var(--color-surface);
+  box-shadow: -8px 0 30px rgb(0 0 0 / 0.2);
+  animation: slide-in 0.2s ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-m);
+}
+
+.cart-head h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.cart-close {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.cart-close:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+.cart-empty {
+  color: var(--color-muted);
+}
+
+.cart-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding: var(--space-m) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item img {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: var(--radius-small);
+  background: var(--color-tile);
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info p {
+  margin: 0;
+}
+
+.cart-item-title {
+  font-weight: 600;
+}
+
+.cart-item-price {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.cart-item-total {
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cart-item-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.qty-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.cart-item-quantity {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.remove-button {
+  min-height: 36px;
+  padding: 0 var(--space-s);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.remove-button:hover:not(:disabled) {
+  background: var(--color-error-bg);
+}
+
+.cart-summary {
+  margin: var(--space-l) 0 0;
+}
+
+.cart-summary div {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-xs) 0;
+}
+
+.cart-summary dt {
+  color: var(--color-muted);
+}
+
+.cart-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cart-summary .cart-total {
+  margin-top: var(--space-s);
+  padding-top: var(--space-s);
+  border-top: 2px solid var(--color-text);
+  font-size: 1.25rem;
+}
+
+.cart-summary .cart-total dt,
+.cart-summary .cart-total dd {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.shipping-hint {
+  margin: var(--space-m) 0 0;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-small);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.clear-button {
+  width: 100%;
+  margin-top: var(--space-l);
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+
+.clear-button:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+
+/* ---------- Smartphone und Tablet hochkant ---------- */
+@media (max-width: 700px) {
+  /* Kategorien in einer Zeile zum Wischen, damit die Produkte sofort sichtbar sind */
+  .category-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--space-m));
+    padding: 2px var(--space-m) var(--space-xs);
+    scrollbar-width: none;
+  }
+
+  .category-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-button {
+    flex: none;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .container {
+    padding: var(--space-m);
+  }
+
+  .sort {
+    flex: 1 1 100%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l) var(--space-m);
+  }
+
+  .product-card-title {
+    font-size: 0.95rem;
+  }
+
+  .product-card-price {
+    font-size: 1.05rem;
+  }
+}
